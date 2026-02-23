@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Validator Dashboard</title> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1600px;
+            width: 100%;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 35px 45px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+
+        /* MAIN GRID LAYOUT - FIXED */
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        @media (max-width: 1200px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* PANEL STYLES */
+        .panel {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid #edf2f7;
+            transition: all 0.2s ease;
+        }
+
+        .panel:hover {
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.06);
+            border-color: #cbd5e0;
+        }
+
+        .panel h2 {
+            color: #1e293b;
+            font-size: 1.35rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        .panel h2 i {
+            color: #4f46e5;
+        }
+
+        /* FORM ELEMENTS */
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #334155;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            background: white;
+            font-family: 'Inter', sans-serif;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #4f46e5;
+        }
+
+        input[type="range"] {
+            padding: 0;
+            accent-color: #4f46e5;
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 0.3px;
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-warning {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #d97706;
+            transform: translateY(-2px);
+        }
+
+        .btn-info {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-info:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .debug-btn {
+            background: #6b7280;
+            color: white;
+            width: auto;
+            padding: 12px 24px;
+        }
+
+        .debug-btn:hover {
+            background: #4b5563;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* DESIGN UPLOAD SECTION - CENTERED PREVIEW */
+        .design-upload-area {
+            border: 2px dashed #4f46e5;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            background: #f0f4ff;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .design-upload-area:hover {
+            background: #e0e8ff;
+            border-color: #7c3aed;
+        }
+
+        .design-upload-area i {
+            font-size: 3rem;
+            color: #4f46e5;
+            margin-bottom: 10px;
+        }
+
+        .design-preview {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 20px 0;
+            max-height: 400px;
+            overflow: auto;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .design-preview iframe {
+            width: 100%;
+            max-width: 600px; /* Fixed max width for email preview */
+            border: 1px solid #e2e8f0;
+            min-height: 350px;
+            background: white;
+            border-radius: 12px;
+            margin: 0 auto;
+            display: block;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .preview-header {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 15px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+
+        .email-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #eef2ff;
+            padding: 12px 20px;
+            border-radius: 30px;
+            margin: 15px auto;
+            max-width: 600px;
+            border: 1px solid #c7d2fe;
+        }
+
+        .email-meta i {
+            color: #4f46e5;
+        }
+
+        /* STATS BAR */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 25px 15px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.2;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* TABLE */
+        .table-container {
+            overflow-x: auto;
+            margin: 25px 0;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f8fafc;
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #334155;
+            border-bottom: 2px solid #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #edf2f7;
+            color: #1e293b;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        /* STATUS BADGES */
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            text-align: center;
+            min-width: 80px;
+        }
+
+        .status-valid {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .status-invalid {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .status-risky {
+            background: #ffedd5;
+            color: #92400e;
+            border: 1px solid #fed7aa;
+        }
+
+        /* ATTACHMENTS */
+        .attachment-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            margin: 8px 0;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .attachment-info {
+            flex-grow: 1;
+        }
+
+        .attachment-name {
+            font-weight: 500;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .attachment-size {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .remove-attachment {
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 14px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .remove-attachment:hover {
+            background: #dc2626;
+        }
+
+        #attachmentList, #bodyAttachmentList {
+            max-height: 250px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 15px;
+            background: white;
+            margin: 15px 0;
+        }
+
+        /* BODY ATTACHMENT PREVIEW */
+        .body-attachment-preview {
+            display: inline-block;
+            margin: 5px;
+            padding: 8px 12px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        .body-attachment-preview img {
+            max-width: 100px;
+            max-height: 100px;
+            display: block;
+            margin-top: 5px;
+            border-radius: 4px;
+        }
+
+        .body-attachment-preview i {
+            color: #4f46e5;
+            margin-right: 5px;
+        }
+
+        /* LOGS */
+        .logs {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 16px;
+            font-family: 'Courier New', monospace;
+            max-height: 250px;
+            overflow-y: auto;
+            margin: 15px 0;
+        }
+
+        .log-entry {
+            padding: 8px 0;
+            border-bottom: 1px solid #334155;
+            font-size: 0.9rem;
+        }
+
+        .timestamp {
+            color: #94a3b8;
+            margin-right: 15px;
+        }
+
+        /* LOADING */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .loading-content {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4f46e5;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* FOOTER */
+        .footer-area {
+            padding: 30px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 10px;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #e2e8f0;
+            margin: 25px 0;
+        }
+
+        small {
+            color: #64748b;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: block;
+        }
+
+        #apiStatus {
+            padding: 8px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 15px; }
+            .header { padding: 25px; }
+            .header h1 { font-size: 1.8rem; flex-direction: column; }
+            .content { padding: 20px; }
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+            .panel { padding: 20px; }
+            .design-preview iframe { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1><i class="fas fa-envelope"></i> Email Validator Pro</h1>
+            <p class="subtitle">Validate emails & send campaigns with one click</p>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 15px;">
+                <span id="apiStatus" style="background: rgba(0,0,0,0.2); padding: 8px 20px; border-radius: 30px;">
+                    🔍 Checking API...
+                </span>
+                <button onclick="debugConnection()" class="btn debug-btn">
+                    <i class="fas fa-bug"></i> Debug
+                </button>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT GRID - 2 COLUMNS -->
+        <div class="content">
+            <!-- LEFT COLUMN -->
+            <div>
+                <!-- UPLOAD & VALIDATE PANEL -->
+                <div class="panel">
+                    <h2><i class="fas fa-upload"></i> File Upload & Validation</h2>
+                    
+                    <div class="form-group">
+                        <label for="fileInput">📁 Upload CSV/Excel/TXT file:</label>
+                        <input type="file" id="fileInput" accept=".csv,.xlsx,.xls,.txt">
+                        <small>Supported: CSV, Excel, TXT (one email per line)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailColumn">📧 Email Column Name:</label>
+                        <input type="text" id="emailColumn" value="email" placeholder="email">
+                    </div>
+
+                    <div class="form-group" style="display: flex; align-items: center;">
+                        <input type="checkbox" id="enableSmtp" checked>
+                        <label for="enableSmtp" style="display: inline; margin-bottom: 0; font-weight: 500;">Enable SMTP Verification</label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="threads">⚡ Threads: <span id="threadsValue">8</span></label>
+                        <input type="range" id="threads" min="1" max="20" value="8">
+                    </div>
+
+                    <button id="validateBtn" class="btn btn-primary">
+                        <i class="fas fa-play"></i> Start Validation
+                    </button>
+                </div>
+
+                <!-- EMAIL CONTENT PANEL -->
+                <div class="panel">
+                    <h2><i class="fas fa-envelope-open-text"></i> Email Content</h2>
+                    
+                    <div class="form-group">
+                        <label for="subject">📌 Subject:</label>
+                        <input type="text" id="subject" value="Special Offer Just For You!">
+                    </div>
+
+                    <!-- DESIGN UPLOAD SECTION - CENTERED PREVIEW -->
+                    <div class="form-group">
+                        <label for="designFile">🎨 Upload Email Design (HTML file):</label>
+                        <div class="design-upload-area" id="designUploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h3>Click to upload HTML design</h3>
+                            <p style="color: #666;">or drag and drop</p>
+                            <input type="file" id="designFile" accept=".html,.htm" style="display: none;">
+                        </div>
+                        <small>Upload a complete HTML email template - it will be centered in preview</small>
+                    </div>
+
+                    <!-- CENTERED DESIGN PREVIEW -->
+                    <div id="designPreview" style="display: none;" class="design-preview">
+                        <div class="preview-header">
+                            <strong><i class="fas fa-eye"></i> Email Design Preview</strong>
+                            <button onclick="clearDesign()" class="btn" style="width: auto; padding: 8px 16px; background: #ef4444; color: white; margin: 0;">Clear</button>
+                        </div>
+                        <div class="email-meta">
+                            <i class="fas fa-envelope"></i>
+                            <span><strong>To:</strong> prabha.askmki@gmail.com</span>
+                            <span><strong>Subject:</strong> Special Offer Just For You!</span>
+                        </div>
+                        <iframe id="designIframe" title="Email Design Preview"></iframe>
+                        <small style="display: block; margin-top: 15px; color: #64748b;">This design will be sent in email body (centered)</small>
+                    </div>
+
+                    <div style="margin: 15px 0;">
+                        <label style="display: flex; align-items: center; gap: 10px;">
+                            <input type="checkbox" id="useManualHtml" style="width: auto;">
+                            <span>Or edit HTML manually</span>
+                        </label>
+                    </div>
+
+                    <div id="manualHtmlSection" style="display: none;">
+                        <div class="form-group">
+                            <label for="body">📝 HTML Body:</label>
+                            <textarea id="body" rows="8"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Special Offer Just For You!</title>
+</head>
+<body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+    <h1 style="color: #4f46e5;">Special Offer Just For You!</h1>
+    <p><strong>prabha.askmki@gmail.com</strong></p>
+    <hr>
+    <h2>G'day sir/mam</h2>
+    <p>I hope this email finds you well.</p>
+    <ul>
+        <li>Imagine flawless embroidery, stunning visuals, and cutting-edge AI/ML solutions—all delivered in 12-24 hours. Since 2012, ODDINFO TECH has empowered global clients with premium services at unbeatable prices. Ready to transform your vision?</li>
+    </ul>
+    <p><strong>📅 12-24h turnaround · 24/7 support</strong></p>
+    <p><strong>⏱️ since 2012 · 1000+ global brands · PREMIUM AT SMART PRICES</strong></p>
+    <h3>Our Services Include</h3>
+    <p>Enable desktop notifications for Gmail. OK No thanks</p>
+</body>
+</html></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="attachments">📎 File Attachments (PDF, DOC, etc.):</label>
+                        <input type="file" id="attachments" multiple accept=".pdf,.doc,.docx,.txt,.xlsx,.xls,.csv">
+                        <small>Select files to attach to email</small>
+                    </div>
+
+                    <div id="attachmentList">
+                        <p style="color: #64748b; text-align: center; margin: 10px;">
+                            <i class="fas fa-paperclip"></i> No attachments selected
+                        </p>
+                    </div>
+
+                    <button onclick="clearAttachments()" class="btn" style="background: #e2e8f0; color: #334155; margin-bottom: 15px;">
+                        <i class="fas fa-trash"></i> Clear All Attachments
+                    </button>
+
+                    <div class="form-group" style="display: flex; align-items: center;">
+                        <input type="checkbox" id="useHtml" checked>
+                        <label for="useHtml" style="display: inline; margin-bottom: 0;">Use HTML Format</label>
+                    </div>
+
+                    <div class="form-group" style="display: flex; align-items: center;">
+                        <input type="checkbox" id="dryRun">
+                        <label for="dryRun" style="display: inline; margin-bottom: 0;">Dry Run (Test without sending)</label>
+                    </div>
+
+                    <button id="sendBtn" class="btn btn-success" disabled>
+                        <i class="fas fa-paper-plane"></i> Send Campaign
+                    </button>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div>
+                <!-- SMTP CONFIGURATION PANEL -->
+                <div class="panel">
+                    <h2><i class="fas fa-cogs"></i> SMTP Configuration</h2>
+                    
+                    <div class="form-group">
+                        <label for="smtpHost">🔧 SMTP Host:</label>
+                        <input type="text" id="smtpHost" placeholder="smtp.gmail.com" value="smtp.gmail.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="smtpPort">🔌 Port:</label>
+                        <input type="number" id="smtpPort" value="587">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="smtpUser">👤 Username:</label>
+                        <input type="text" id="smtpUser" placeholder="your@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="smtpPass">🔐 Password:</label>
+                        <input type="password" id="smtpPass" placeholder="••••••••">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fromEmail">📧 From Email:</label>
+                        <input type="email" id="fromEmail" placeholder="sender@example.com" value="verify@example.com">
+                    </div>
+
+                    <div class="form-group" style="display: flex; align-items: center;">
+                        <input type="checkbox" id="useTLS" checked>
+                        <label for="useTLS" style="display: inline; margin-bottom: 0;">Use TLS</label>
+                    </div>
+
+                    <div class="form-group" style="display: flex; align-items: center;">
+                        <input type="checkbox" id="useSSL">
+                        <label for="useSSL" style="display: inline; margin-bottom: 0;">Use SSL</label>
+                    </div>
+
+                    <button id="testSmtpBtn" class="btn btn-primary">
+                        <i class="fas fa-vial"></i> Test Connection
+                    </button>
+                </div>
+
+                <!-- CAMPAIGN SETTINGS PANEL -->
+                <div class="panel">
+                    <h2><i class="fas fa-sliders-h"></i> Campaign Settings</h2>
+                    
+                    <div class="form-group">
+                        <label for="recipientLimit">🎯 Max Recipients:</label>
+                        <input type="number" id="recipientLimit" value="50" min="1" max="1000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sendRate">⏱️ Send Delay (seconds):</label>
+                        <input type="number" id="sendRate" value="0.5" min="0" max="10" step="0.1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="maxRetries">🔄 Max Retries:</label>
+                        <input type="number" id="maxRetries" value="3" min="1" max="10">
+                    </div>
+
+                    <div class="form-group" style="display: flex; align-items: center;">
+                        <input type="checkbox" id="sendOnlyValid" checked>
+                        <label for="sendOnlyValid" style="display: inline; margin-bottom: 0;">Send only to Valid emails</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS & STATISTICS PANEL - FULL WIDTH -->
+        <div class="panel" style="margin: 0 30px 30px 30px;">
+            <h2><i class="fas fa-chart-bar"></i> Results & Statistics</h2>
+            
+            <div class="stats-bar">
+                <div class="stat">
+                    <span class="stat-value" id="totalCount">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="validCount">0</span>
+                    <span class="stat-label">Valid</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="invalidCount">0</span>
+                    <span class="stat-label">Invalid</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="riskyCount">0</span>
+                    <span class="stat-label">Risky</span>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Domain</th>
+                            <th>MX</th>
+                            <th>SMTP</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody">
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 40px; color: #64748b;">
+                                <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 15px; display: block; color: #94a3b8;"></i>
+                                No data yet. Upload and validate a file.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="display: flex; gap: 15px; margin-top: 20px;">
+                <button id="exportBtn" class="btn btn-primary" disabled style="flex: 1;">
+                    <i class="fas fa-download"></i> Export CSV
+                </button>
+                <button id="clearBtn" class="btn btn-danger" style="flex: 1;">
+                    <i class="fas fa-trash"></i> Clear Results
+                </button>
+            </div>
+        </div>
+
+        <!-- LOGS SECTION -->
+        <div class="footer-area">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h3 style="display: flex; align-items: center; gap: 10px; color: #1e293b;">
+                    <i class="fas fa-terminal"></i> Activity Logs
+                </h3>
+                <button id="clearLogsBtn" class="btn btn-warning" style="width: auto;">
+                    <i class="fas fa-broom"></i> Clear Logs
+                </button>
+            </div>
+            <div class="logs" id="logs">
+                <div class="log-entry">
+                    <span class="timestamp">[System]</span> Dashboard initializing...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOADING MODAL -->
+    <div class="loading" id="loadingModal">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <h3 id="loadingMessage" style="margin-bottom: 10px;">Processing...</h3>
+            <p id="loadingDetail" style="color: #64748b;">Please wait</p>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        // ============================================
+        // API CONFIGURATION
+        // ============================================
+        const API_BASE_URL = 'http://localhost:8000';
+        
+        // ============================================
+        // DOM ELEMENTS
+        // ============================================
+        const validateBtn = document.getElementById('validateBtn');
+        const sendBtn = document.getElementById('sendBtn');
+        const testSmtpBtn = document.getElementById('testSmtpBtn');
+        const exportBtn = document.getElementById('exportBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const clearLogsBtn = document.getElementById('clearLogsBtn');
+        const threadsSlider = document.getElementById('threads');
+        const threadsValue = document.getElementById('threadsValue');
+        const loadingModal = document.getElementById('loadingModal');
+        const loadingMessage = document.getElementById('loadingMessage');
+        const loadingDetail = document.getElementById('loadingDetail');
+        const logsContainer = document.getElementById('logs');
+        const apiStatus = document.getElementById('apiStatus');
+
+        // ============================================
+        // STATE
+        // ============================================
+        let validationResults = [];
+        let currentStats = { total: 0, valid: 0, invalid: 0, risky: 0 };
+        let attachments = [];
+        let designHtml = null;
+        let designFilename = null;
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Update threads value
+            threadsSlider.addEventListener('input', () => {
+                threadsValue.textContent = threadsSlider.value;
+            });
+            
+            // Event listeners
+            validateBtn.addEventListener('click', handleValidation);
+            sendBtn.addEventListener('click', handleSendCampaign);
+            testSmtpBtn.addEventListener('click', testSMTP);
+            clearBtn.addEventListener('click', clearResults);
+            clearLogsBtn.addEventListener('click', clearLogs);
+            exportBtn.addEventListener('click', exportResults);
+            
+            // File inputs
+            document.getElementById('attachments').addEventListener('change', handleAttachmentSelect);
+            
+            // Design upload
+            const designArea = document.getElementById('designUploadArea');
+            const designInput = document.getElementById('designFile');
+            
+            designArea.addEventListener('click', () => {
+                designInput.click();
+            });
+            
+            designArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                designArea.style.background = '#e0e8ff';
+            });
+            
+            designArea.addEventListener('dragleave', () => {
+                designArea.style.background = '#f0f4ff';
+            });
+            
+            designArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                designArea.style.background = '#f0f4ff';
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleDesignFile(files[0]);
+                }
+            });
+            
+            designInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleDesignFile(e.target.files[0]);
+                }
+            });
+            
+            // Manual HTML toggle
+            document.getElementById('useManualHtml').addEventListener('change', (e) => {
+                document.getElementById('manualHtmlSection').style.display = e.target.checked ? 'block' : 'none';
+                if (!e.target.checked && designHtml) {
+                    document.getElementById('designPreview').style.display = 'block';
+                }
+            });
+            
+            // Check API status
+            checkAPIStatus();
+            
+            log('Dashboard initialized. Upload HTML design to see centered preview.', 'info');
+        });
+
+        // ============================================
+        // HELPER FUNCTIONS
+        // ============================================
+        function showLoading(message, detail = '') {
+            loadingMessage.textContent = message;
+            loadingDetail.textContent = detail;
+            loadingModal.style.display = 'flex';
+        }
+
+        function hideLoading() {
+            loadingModal.style.display = 'none';
+        }
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.className = 'log-entry';
+            
+            let icon = '📝';
+            if (type === 'error') icon = '❌';
+            if (type === 'success') icon = '✅';
+            if (type === 'warning') icon = '⚠️';
+            
+            logEntry.innerHTML = `<span class="timestamp">[${timestamp}]</span> ${icon} ${message}`;
+            
+            if (type === 'error') logEntry.style.color = '#fecaca';
+            if (type === 'success') logEntry.style.color = '#a7f3d0';
+            if (type === 'warning') logEntry.style.color = '#fed7aa';
+            
+            logsContainer.appendChild(logEntry);
+            logsContainer.scrollTop = logsContainer.scrollHeight;
+        }
+
+        // ============================================
+        // API STATUS
+        // ============================================
+        async function checkAPIStatus() {
+            try {
+                const response = await axios.get(`${API_BASE_URL}/api/health`, { timeout: 3000 });
+                apiStatus.innerHTML = '✅ API Connected';
+                apiStatus.style.background = 'rgba(16, 185, 129, 0.2)';
+                log('✅ API connection established', 'success');
+                return true;
+            } catch (error) {
+                apiStatus.innerHTML = '❌ API Not Connected';
+                apiStatus.style.background = 'rgba(239, 68, 68, 0.2)';
+                log('❌ API connection failed. Start: python backend.py', 'error');
+                return false;
+            }
+        }
+
+        // ============================================
+        // DEBUG CONNECTION
+        // ============================================
+        window.debugConnection = async function() {
+            showLoading('Debugging API connection...');
+            
+            try {
+                const response = await axios.get(`${API_BASE_URL}/api/health`, { timeout: 5000 });
+                log('✅ Health Check: OK', 'success');
+                log('🎯 API is running!', 'success');
+                
+                alert(`✅ API CONNECTED!\n\nServer: ${response.data.service || 'Email Validator API'}\nURL: ${API_BASE_URL}\n\nReady to validate emails.`);
+            } catch (error) {
+                log('❌ API not running', 'error');
+                
+                alert(`❌ BACKEND NOT RUNNING\n\n1. Open terminal\n2. Run: python backend.py\n3. Keep it running\n4. Click Debug again`);
+            } finally {
+                hideLoading();
+            }
+        };
+
+        // ============================================
+        // DESIGN FILE HANDLING - CENTERED PREVIEW
+        // ============================================
+        function handleDesignFile(file) {
+            if (!file.name.endsWith('.html') && !file.name.endsWith('.htm')) {
+                alert('Please upload an HTML file');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                let htmlContent = e.target.result;
+                
+                // Ensure content is centered with proper email container
+                if (!htmlContent.includes('margin: 0 auto') && !htmlContent.includes('text-align: center')) {
+                    // Create a centered wrapper while preserving the original content
+                    htmlContent = `
+                        <div style="display: flex; justify-content: center; width: 100%; background: #f8fafc; padding: 20px 0;">
+                            <div style="max-width: 600px; width: 100%; margin: 0 auto; background: white; border-radius: 12px; overflow: hidden;">
+                                ${htmlContent}
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                designHtml = htmlContent;
+                designFilename = file.name;
+                
+                // Update preview with centered content
+                document.getElementById('designPreview').style.display = 'block';
+                document.getElementById('designIframe').srcdoc = htmlContent;
+                
+                // Uncheck manual HTML if checked
+                document.getElementById('useManualHtml').checked = false;
+                document.getElementById('manualHtmlSection').style.display = 'none';
+                
+                log(`✅ Design loaded: ${file.name} (${(file.size / 1024).toFixed(1)} KB) - Preview centered`, 'success');
+                
+                // Update send button tooltip
+                if (sendBtn.disabled) {
+                    log('ℹ️ Design ready - validate emails first', 'info');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        window.clearDesign = function() {
+            designHtml = null;
+            designFilename = null;
+            document.getElementById('designPreview').style.display = 'none';
+            document.getElementById('designIframe').srcdoc = '';
+            document.getElementById('designFile').value = '';
+            log('🧹 Design cleared', 'info');
+        };
+
+        // ============================================
+        // ATTACHMENT HANDLING
+        // ============================================
+        function handleAttachmentSelect(event) {
+            const files = event.target.files;
+            if (files.length === 0) return;
+            
+            for (let file of files) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    attachments.push({
+                        filename: file.name,
+                        content: e.target.result.split(',')[1],
+                        content_type: file.type || 'application/octet-stream',
+                        size: file.size
+                    });
+                    
+                    updateAttachmentList();
+                    log(`✅ Attachment: ${file.name}`, 'success');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function updateAttachmentList() {
+            const container = document.getElementById('attachmentList');
+            
+            if (attachments.length === 0) {
+                container.innerHTML = '<p style="color: #64748b; text-align: center; margin: 10px;"><i class="fas fa-paperclip"></i> No attachments selected</p>';
+                return;
+            }
+            
+            let html = '';
+            attachments.forEach((att, index) => {
+                html += `
+                    <div class="attachment-item">
+                        <div class="attachment-info">
+                            <div class="attachment-name">📎 ${att.filename}</div>
+                            <div class="attachment-size">${(att.size / 1024).toFixed(1)} KB</div>
+                        </div>
+                        <button onclick="removeAttachment(${index})" class="remove-attachment">✕</button>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        window.removeAttachment = function(index) {
+            attachments.splice(index, 1);
+            updateAttachmentList();
+            log('Removed attachment', 'info');
+        };
+
+        window.clearAttachments = function() {
+            attachments = [];
+            updateAttachmentList();
+            document.getElementById('attachments').value = '';
+            log('Cleared all attachments', 'info');
+        };
+
+        // ============================================
+        // EMAIL VALIDATION
+        // ============================================
+        async function handleValidation() {
+            const fileInput = document.getElementById('fileInput');
+            if (!fileInput.files.length) {
+                alert('Please select a file first');
+                return;
+            }
+
+            const file = fileInput.files[0];
+            const emailColumn = document.getElementById('emailColumn').value;
+            const enableSmtp = document.getElementById('enableSmtp').checked;
+            const threads = threadsSlider.value;
+            
+            showLoading('Validating emails...', file.name);
+
+            try {
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('do_smtp', enableSmtp);
+                formData.append('email_column', emailColumn);
+                formData.append('timeout', '10');
+                formData.append('workers', threads);
+
+                const response = await axios.post(`${API_BASE_URL}/api/validate`, formData, {
+                    headers: { 'Content-Type': 'multipart/form-data' },
+                    timeout: 300000
+                });
+
+                if (response.data.success) {
+                    validationResults = response.data.results || [];
+                    currentStats = response.data.statistics || { total: 0, valid: 0, invalid: 0, risky: 0 };
+                    
+                    updateResultsTable();
+                    updateStats();
+                    
+                    // Enable send button when valid emails exist
+                    if (currentStats.valid > 0) {
+                        sendBtn.disabled = false;
+                        sendBtn.innerHTML = `<i class="fas fa-paper-plane"></i> Send to ${currentStats.valid} valid emails`;
+                    } else {
+                        sendBtn.disabled = true;
+                        sendBtn.innerHTML = `<i class="fas fa-paper-plane"></i> No valid emails to send`;
+                    }
+                    
+                    exportBtn.disabled = false;
+                    
+                    log(`✅ Validated ${validationResults.length} emails`, 'success');
+                    log(`📧 Valid: ${currentStats.valid}, Risky: ${currentStats.risky}, Invalid: ${currentStats.invalid}`, 'info');
+                }
+            } catch (error) {
+                log(`❌ Validation failed: ${error.message}`, 'error');
+                alert('Validation failed. Is backend running?');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        // ============================================
+        // SMTP TEST
+        // ============================================
+        async function testSMTP() {
+            const host = document.getElementById('smtpHost').value;
+            const port = document.getElementById('smtpPort').value;
+            const username = document.getElementById('smtpUser').value;
+            const password = document.getElementById('smtpPass').value;
+
+            if (!host) {
+                alert('Enter SMTP host');
+                return;
+            }
+
+            showLoading('Testing SMTP...', host);
+
+            try {
+                const formData = new FormData();
+                formData.append('host', host);
+                formData.append('port', port);
+                formData.append('username', username || '');
+                formData.append('password', password || '');
+                formData.append('use_tls', document.getElementById('useTLS').checked);
+                formData.append('use_ssl', document.getElementById('useSSL').checked);
+
+                const response = await axios.post(`${API_BASE_URL}/api/test-smtp`, formData);
+
+                if (response.data.success) {
+                    log('✅ SMTP test passed', 'success');
+                    alert('✅ SMTP connection successful!');
+                } else {
+                    log(`❌ SMTP test failed: ${response.data.error}`, 'error');
+                    alert(`❌ SMTP test failed: ${response.data.error}`);
+                }
+            } catch (error) {
+                log('❌ SMTP test failed', 'error');
+                alert('SMTP test failed. Check settings.');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        // ============================================
+        // SEND CAMPAIGN
+        // ============================================
+        async function handleSendCampaign() {
+            if (!validationResults.length) {
+                alert('Validate emails first');
+                return;
+            }
+
+            // Determine which body to use
+            let emailBody = '';
+            let designUsed = false;
+            
+            if (designHtml) {
+                emailBody = designHtml;
+                designUsed = true;
+                log(`📄 Using design: ${designFilename}`, 'info');
+            } else {
+                emailBody = document.getElementById('body').value;
+            }
+
+            const useManualHtml = document.getElementById('useManualHtml').checked;
+            const finalBody = useManualHtml ? document.getElementById('body').value : emailBody;
+
+            // Get valid emails
+            const sendOnlyValid = document.getElementById('sendOnlyValid').checked;
+            let validEmails = [];
+            
+            if (sendOnlyValid) {
+                validEmails = validationResults
+                    .filter(r => r.email_type === 'Valid')
+                    .map(r => r.email);
+            } else {
+                validEmails = validationResults
+                    .filter(r => r.email_type === 'Valid' || r.email_type === 'Risky')
+                    .map(r => r.email);
+            }
+
+            // Apply recipient limit
+            const recipientLimit = parseInt(document.getElementById('recipientLimit').value) || 50;
+            validEmails = validEmails.slice(0, recipientLimit);
+
+            if (!validEmails.length) {
+                alert('No emails to send');
+                return;
+            }
+
+            // Get dry run setting
+            const dryRun = document.getElementById('dryRun').checked;
+            
+            // Get SMTP config
+            const smtpConfig = {
+                smtp_host: document.getElementById('smtpHost').value,
+                smtp_port: parseInt(document.getElementById('smtpPort').value),
+                smtp_user: document.getElementById('smtpUser').value || null,
+                smtp_pass: document.getElementById('smtpPass').value || null,
+                from_addr: document.getElementById('fromEmail').value || 'verify@example.com',
+                use_ssl: document.getElementById('useSSL').checked,
+                use_tls: document.getElementById('useTLS').checked
+            };
+
+            // Validate SMTP config for real sends
+            if (!dryRun) {
+                if (!smtpConfig.smtp_host) {
+                    alert('SMTP Host is required');
+                    return;
+                }
+                if (!smtpConfig.smtp_user || !smtpConfig.smtp_pass) {
+                    if (!confirm('SMTP credentials missing. Continue anyway?')) {
+                        return;
+                    }
+                }
+            }
+
+            const sendData = {
+                recipients: validEmails,
+                smtp_config: smtpConfig,
+                subject: document.getElementById('subject').value || 'No Subject',
+                body: finalBody,
+                use_html: true, // Always true for designs
+                dry_run: dryRun,
+                attachments: attachments,
+                rate: parseFloat(document.getElementById('sendRate').value) || 0.5,
+                max_retries: parseInt(document.getElementById('maxRetries').value) || 3
+            };
+
+            showLoading(dryRun ? 'Dry Run...' : 'Sending emails...', `${validEmails.length} recipients`);
+
+            try {
+                const response = await axios.post(`${API_BASE_URL}/api/send`, sendData, {
+                    timeout: 300000
+                });
+                
+                if (response.data.success) {
+                    if (dryRun) {
+                        log(`✅ Dry run complete: Would send to ${validEmails.length} recipients`, 'success');
+                        alert(`✅ DRY RUN COMPLETE\n\nWould send: ${validEmails.length} emails\nDesign: ${designUsed ? designFilename : 'Manual HTML'}\n\nUncheck "Dry Run" to actually send.`);
+                    } else {
+                        log(`✅ Campaign sent: ${response.data.summary.sent} successful, ${response.data.summary.failed} failed`, 'success');
+                        alert(`✅ CAMPAIGN COMPLETE\n\nSent: ${response.data.summary.sent}\nFailed: ${response.data.summary.failed}\nDesign: ${designUsed ? designFilename : 'Manual HTML'}`);
+                    }
+                } else {
+                    log(`❌ Send failed: ${response.data.error}`, 'error');
+                    alert(`❌ Send failed: ${response.data.error}`);
+                }
+            } catch (error) {
+                log(`❌ Send failed: ${error.message}`, 'error');
+                alert('Send failed. Check SMTP settings and backend.');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        // ============================================
+        // TABLE & STATS
+        // ============================================
+        function updateResultsTable() {
+            const tbody = document.getElementById('resultsBody');
+            tbody.innerHTML = '';
+
+            if (!validationResults.length) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px;color:#64748b;">📭 No data yet</td></tr>';
+                return;
+            }
+
+            validationResults.slice(0, 50).forEach(result => {
+                const row = tbody.insertRow();
+                row.insertCell().textContent = result.email || '';
+                
+                const statusCell = row.insertCell();
+                const badge = document.createElement('span');
+                badge.className = `status-badge status-${(result.email_type || 'unknown').toLowerCase()}`;
+                badge.textContent = result.email_type || 'Unknown';
+                statusCell.appendChild(badge);
+                
+                row.insertCell().textContent = result.domain || '';
+                row.insertCell().innerHTML = result.has_mx ? '✅' : '❌';
+                row.insertCell().textContent = result.smtp_status || 'N/A';
+            });
+        }
+
+        function updateStats() {
+            document.getElementById('totalCount').textContent = validationResults.length;
+            document.getElementById('validCount').textContent = currentStats.valid || 0;
+            document.getElementById('invalidCount').textContent = currentStats.invalid || 0;
+            document.getElementById('riskyCount').textContent = currentStats.risky || 0;
+        }
+
+        // ============================================
+        // UTILITIES
+        // ============================================
+        function clearResults() {
+            if (confirm('Clear all results?')) {
+                validationResults = [];
+                currentStats = { total: 0, valid: 0, invalid: 0, risky: 0 };
+                updateResultsTable();
+                updateStats();
+                sendBtn.disabled = true;
+                sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Campaign';
+                exportBtn.disabled = true;
+                log('Results cleared', 'info');
+            }
+        }
+
+        function clearLogs() {
+            logsContainer.innerHTML = '<div class="log-entry"><span class="timestamp">[System]</span> 🧹 Logs cleared</div>';
+        }
+
+        function exportResults() {
+            if (!validationResults.length) {
+                alert('No results to export');
+                return;
+            }
+
+            const csv = [
+                ['Email', 'Status', 'Domain', 'MX', 'SMTP', 'Reason'],
+                ...validationResults.map(r => [
+                    r.email, r.email_type, r.domain || '', 
+                    r.has_mx ? 'Yes' : 'No', 
+                    r.smtp_status || 'N/A', 
+                    r.reason || 'N/A'
+                ])
+            ].map(row => row.map(cell => `"${cell}"`).join(',')).join('\n');
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `validation_${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            log('📥 Results exported', 'success');
+        }
+    </script>
+</body>
+</html>
